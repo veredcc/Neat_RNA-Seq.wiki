@@ -9,21 +9,36 @@ The user has to provide three files related to the samples:
 2. Experiment design (sample meta-data / sample groupings)
 3. Contrasts (which comparisons to carry out among sample groups)
 
-Gene-level annotation should be prepared once per organism, or, in the case of an organism without a known genome, once per _de-novo_ transcriptome assembly.
+Gene and functional annotation should be prepared once per organism, or, in the case of an organism without a known genome, once per _de-novo_ transcriptome assembly.
 
 Each RNA-Seq project will have its own directory, and the user may run several rounds of analyses on the same project. The results of each round will be stored in a dedicated subdirectory.
 
 ## Preparations
 
-### Gene-level annotation
+### Gene annotation
 
-Start with species-specific gene-level annotation. You may prepare the annotation in a separate directory, and then copy the results to a subdirectory in the project directory. 
+Gene annotation will appear in the final Excel files of the project results.
+
+Prepare the gene annotation once per organism (but update it from time to time) or once per transcriptome assembly.
+
+For organisms with a known genome that are available in Ensembl, you may download gene annotation from the BioMart web server, accessible from [Ensembl](https://www.ensembl.org/) and [Ensembl Genomes](https://ensemblgenomes.org/) web sites. For example, retrieve the features: Gene stable ID, Gene name, Gene type, Gene description.
+
+Alternatively, you may use data retrieved from the AnnotationHub server using the Retrieve_annotation_1.0.Rmd script (result file "Annotation.tab").
+
+For organisms without a known genome you may use the trinotate result file (e.g. "project_name.trino_anno_rep.xls" produced through NeatSeq-Flow non-model pipeline).
+
+### Functional annotation
+
+Functional annotation is used for gene ontology (GO) and KEGG enrichment analyses.
+
+Prepare the gene annotation once per organism (but update it from time to time) or once per transcriptome assembly.
+You may prepare the annotation in a separate directory, and then copy the results to a subdirectory in the project directory. 
 
 For organisms with a known genome that are available in Ensembl, you may use the two scripts:
-* Retrieve_annotation_1.0.R
+* Retrieve_annotation_1.0.Rmd
 * Retrieve_KEGG_annotation.pl
 
-For organisms without a known genome, you may use the trinotate result file and the script Retrieve_KEGG_annot_nonmodel_org.pl
+For organisms without a known genome, you may use the script Retrieve_KEGG_annot_nonmodel_org.pl (a script for GO annotation is currently in preparation).
 
 Note: the Retrieve_annotation_1.0.R script retrieves the data directly from the AnnotationHub database.
 The perl scripts use data that was downloaded or prepared manually. Instructions are available inside the scripts. Except for the KAAS results, all data may also be retrieved using R from AnnotationHub, KEGG Rest, BioMart etc.
@@ -31,40 +46,101 @@ The perl scripts use data that was downloaded or prepared manually. Instructions
 Prepare the data any way you wish. The important thing is that the .tab files, which are required for GO and KEGG enrichment analyses, will have the following format:
 
 KEGG_pathway2gene.tab
-
-> v1	index
-> map00010	Cq_eye|TRINITY_DN101478_c0_g1
-> map00010	Cq_eye|TRINITY_DN10259_c5_g1
-> map00010	Cq_eye|TRINITY_DN10322_c0_g1
-> map00010	Cq_eye|TRINITY_DN103626_c0_g1
-
+```
+v1	index
+map00010	Cq_eye|TRINITY_DN101478_c0_g1
+map00010	Cq_eye|TRINITY_DN10259_c5_g1
+map00010	Cq_eye|TRINITY_DN10322_c0_g1
+map00010	Cq_eye|TRINITY_DN103626_c0_g1
+```
 KEGG_pathway2name.tab
-
-> pathway	info
-> map01100	Metabolic pathways
-> map01110	Biosynthesis of secondary metabolites
-> map01120	Microbial metabolism in diverse environments
-> map01200	Carbon metabolism
-
+```
+pathway	info
+map01100	Metabolic pathways
+map01110	Biosynthesis of secondary metabolites
+map01120	Microbial metabolism in diverse environments
+map01200	Carbon metabolism
+```
 GO2gene_BP.tab, GO2gene_MF.tab, GO2gene_CC.ta.
-
-> GO	Gene
-> GO:0006139	ENSMUSG00000118991
-> GO:0006139	ENSMUSG00000028518
-> GO:0006139	ENSMUSG00000087598
-> GO:0006139	ENSMUSG00000022708
-
+```
+GO	Gene
+GO:0006139	ENSMUSG00000118991
+GO:0006139	ENSMUSG00000028518
+GO:0006139	ENSMUSG00000087598
+GO:0006139	ENSMUSG00000022708
+```
 GO2name_BP.tab, GO2name_MF.tab, GO2name_CC.tab
-
-> GO	Term
-> GO:0006139	nucleobase-containing compound metabolic process
-> GO:0006163	purine nucleotide metabolic process
-> GO:0006725	cellular aromatic compound metabolic process
-> GO:0006753	nucleoside phosphate metabolic process
-
+```
+GO	Term
+GO:0006139	nucleobase-containing compound metabolic process
+GO:0006163	purine nucleotide metabolic process
+GO:0006725	cellular aromatic compound metabolic process
+GO:0006753	nucleoside phosphate metabolic process
+```
 ### Create a directory for the project
 
 For each project, create a directory containing:
 * a subdirectory with counts data (e.g. "RSEM_results", with sample_name.genes.results files)
-* a subdirectory with the annotation data (e.g. "Func_annot_data")
-* the R scripts 
+* a subdirectory with the functional annotation data (e.g. "Func_annot_data")
+* the R scripts Vered_RNA-Seq_1.0.Rmd, Functions_for_Vered_RNA-Seq_1.0.Rmd, Global_parameters.Rmd
+* Files describing the experiment and the required analysis as in the examples below:
+1. Location of count file per sample (e.g. "Count_file_location.txt")
+```
+Sample	File
+A_01_L1	RSEM_results/01.L1.genes.results
+A_02_L2	RSEM_results/02.L2.genes.results
+A_03_L3	RSEM_results/03.L3.genes.results
+A_04_L4	RSEM_results/04.L4.genes.results
+A_05_L5	RSEM_results/05.L5.genes.results
+A_06_L7	RSEM_results/06.L7.genes.results
+A_07_L8	RSEM_results/07.L8.genes.results
+A_08_H1	RSEM_results/08.H1.genes.results
+A_09_H2	RSEM_results/09.H2.genes.results
+A_10_H3	RSEM_results/10.H3.genes.results
+A_11_H4	RSEM_results/11.H4.genes.results
+A_12_H5	RSEM_results/12.H5.genes.results
+A_13_H7	RSEM_results/13.H7.genes.results
+A_14_R1	RSEM_results/14.R1.genes.results
+A_15_R2	RSEM_results/15.R2.genes.results
+A_16_R3	RSEM_results/16.R3.genes.results
+A_17_R4	RSEM_results/17.R4.genes.results
+A_18_R5	RSEM_results/18.R5.genes.results
+A_19_R6	RSEM_results/19.R6.genes.results
+A_20_R7	RSEM_results/20.R7.genes.results
+A_21_R8	RSEM_results/21.R8.genes.results
+```
+2. Experiment design (e.g. "Experiment_design.txt")
+```
+SampleID	Treatment	Batch
+A_02_L2	Treat_L	A
+A_03_L3	Treat_L	A
+A_04_L4	Treat_L	B
+A_05_L5	Treat_L	B
+A_06_L7	Treat_L	B
+A_07_L8	Treat_L	B
+A_08_H1	Treat_H	A
+A_09_H2	Treat_H	A
+A_10_H3	Treat_H	A
+A_11_H4	Treat_H	B
+A_12_H5	Treat_H	B
+A_13_H7	Treat_H	B
+A_14_R1	Treat_R	A
+A_15_R2	Treat_R	A
+A_16_R3	Treat_R	A
+A_17_R4	Treat_R	B
+A_18_R5	Treat_R	B
+A_19_R6	Treat_R	B
+A_20_R7	Treat_R	B
+A_21_R8	Treat_R	B
+```
+The first column should be called "SampleID" and the data should match the sample names in the count file locations file. The other columns (one ore more) may contain any sample meta-data you like.
+3. Contrasts (e.g. "Contrasts.txt")
+```
+Contrast_name	Factor	Numerator	Denominator
+H.vs.L	Treatment	Treat_H	Treat_L
+R.vs.L	Treatment	Treat_R	Treat_L
+R.vs.H	Treatment	Treat_R	Treat_H
+```
+Contrast_name may be any name you choose for the contrast. Factor should match the relevant column name from the experiment design file. Numerator and Denominator should match values (a.k.a. biological groups) in that column.
+
+
