@@ -80,11 +80,12 @@ GO:0006753	nucleoside phosphate metabolic process
 ### Create a directory for the project
 
 For each project, create a directory containing:
-* a subdirectory with counts data (e.g. "RSEM_results", with sample_name.genes.results files)
-* a subdirectory with the functional annotation data (e.g. "Func_annot_data")
-* the R scripts Vered_RNA-Seq_1.0.Rmd, Functions_for_Vered_RNA-Seq_1.0.Rmd, Global_parameters.Rmd
+* A subdirectory (e.g. "RSEM_results") with counts data files (e.g. "sample_name.genes.results" files)
+* A subdirectory (e.g. "Func_annot_data") with the functional annotation data 
+* The R scripts Vered_RNA-Seq_1.0.Rmd, Functions_for_Vered_RNA-Seq_1.0.Rmd, Global_parameters.Rmd
+* The gene annotation file (e.g. from BioMart or Trinotate)
 * Files describing the experiment and the required analysis as in the examples below:
-1. Location of count file per sample (e.g. "Count_file_location.txt")
+1. Location of the count files (e.g. "Count_file_location.txt")
 ```
 Sample	File
 A_01_L1	RSEM_results/01.L1.genes.results
@@ -133,7 +134,7 @@ A_19_R6	Treat_R	B
 A_20_R7	Treat_R	B
 A_21_R8	Treat_R	B
 ```
-The first column should be called "SampleID" and the data should match the sample names in the count file locations file. The other columns (one ore more) may contain any sample meta-data you like.
+The first column should be called "SampleID" and the data should match the sample names in the count file locations file. The other columns (one ore more) may contain any sample meta-data you like, such as biological groups, batches, patient IDs etc.
 3. Contrasts (e.g. "Contrasts.txt")
 ```
 Contrast_name	Factor	Numerator	Denominator
@@ -141,6 +142,6 @@ H.vs.L	Treatment	Treat_H	Treat_L
 R.vs.L	Treatment	Treat_R	Treat_L
 R.vs.H	Treatment	Treat_R	Treat_H
 ```
-Contrast_name may be any name you choose for the contrast. Factor should match the relevant column name from the experiment design file. Numerator and Denominator should match values (a.k.a. biological groups) in that column.
+Contrast_name may be any name you choose for the contrast. Factor should match the relevant column name from the experiment design file. Numerator and Denominator should match values (e.g. biological groups) in that factor column.
 
 
