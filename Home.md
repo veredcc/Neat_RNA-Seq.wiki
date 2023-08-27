@@ -150,7 +150,11 @@ Edit the script "Global_parameters.Rmd" to include the specific parameters and i
 
 For each round of analysis, you may create a new "Global_parameters.Rmd" file. Give it a new file name, and make sure that the Vered_RNA-Seq_1.0.Rmd script uses the new name in the command `source ("Global_parameters.Rmd")`.
 
-It is recommended that the `project_name` parameter is the same in all analysis rounds in the current project, and the `analysis_round` parameter specifies a unique name for the current analysis round. The other parameters are explained within the script.
+It is recommended that the `project_name` parameter is the same in all analysis rounds in the current project and the `analysis_round` parameter specifies a unique name for the current analysis. The other parameters are explained within the script.
 
-Different analysis rounds may use different Experiment design or contrasts files, therefore you may rename these files in each round, and specify the name in the "Input files and directories" section of the "Global_parameters.Rmd" script.
+Different analysis rounds may use different Experiment design or Contrasts files, therefore you may rename these files in each round, and specify the name in the "Input files and directories" section of the "Global_parameters.Rmd" script.
+
+The results of each analysis round will be written to a subdirectory whose name is composed of the "project_name" and "analysis_round" parameters.
+
+
 
