@@ -137,9 +137,9 @@ The first column should be called "SampleID" and the data should match the sampl
 3. Contrasts (e.g. "Contrasts.txt")
 ```
 Contrast_name	Factor	Numerator	Denominator
-H.vs.L	Diet	2.H	1.L
-R.vs.L	Diet	3.R	1.L
-R.vs.H	Diet	3.R	2.H
+H.vs.L	Treatment	2.H	1.L
+R.vs.L	Treatment	3.R	1.L
+R.vs.H	Treatment	3.R	2.H
 ```
 Contrast_name may be any name you choose for the contrast. Factor should match the relevant column name from the experiment design file. Numerator and Denominator should match values (e.g. biological groups) in that factor column.
 
