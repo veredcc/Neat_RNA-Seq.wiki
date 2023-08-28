@@ -1,4 +1,4 @@
-# Vered_RNA-Seq Tutorial
+# Neat_RNA-Seq Tutorial
 
 ## General
 
@@ -82,7 +82,7 @@ GO:0006753	nucleoside phosphate metabolic process
 For each project, create a directory containing:
 * A subdirectory (e.g. "RSEM_results") with counts data files (e.g. "sample_name.genes.results" files)
 * A subdirectory (e.g. "Func_annot_data") with the functional annotation data 
-* The R scripts Vered_RNA-Seq_1.0.Rmd, Functions_for_Vered_RNA-Seq_1.0.Rmd and Global_parameters.Rmd
+* The R scripts Neat_RNA-Seq_1.0.Rmd, Functions_for_Neat_RNA-Seq_1.0.Rmd and Global_parameters.Rmd
 * The gene annotation file (e.g. from BioMart or Trinotate)
 * Files describing the experiment and the required analysis as in the examples below:
 1. Location of the count files (e.g. "Count_file_location.txt")
@@ -148,7 +148,7 @@ Contrast_name may be any name you choose for the contrast. Factor should match t
 
 Edit the script "Global_parameters.Rmd" to include the specific parameters and input files for the current round of analysis.
 
-For each round of analysis, you may create a new "Global_parameters.Rmd" file. Give it a new file name, and make sure that the Vered_RNA-Seq_1.0.Rmd script uses the new name in the command `source ("Global_parameters.Rmd")`.
+For each round of analysis, you may create a new "Global_parameters.Rmd" file. Give it a new file name, and make sure that the Neat_RNA-Seq_1.0.Rmd script uses the new name in the command `source ("Global_parameters.Rmd")`.
 
 It is recommended that the `project_name` parameter is the same in all analysis rounds in the current project and the `analysis_round` parameter specifies a unique name for the current analysis. The other parameters are explained within the script.
 
@@ -158,6 +158,6 @@ The results of each analysis round will be written to a subdirectory whose name 
 
 ## Execute analysis
 
-It is recommended to run the analysis chunk by chunk, while ignoring irrelevant chunks. This also allows you to evaluate the QA visualizations and the analysis results on the go, modify the script or the parameters accordingly, and rerun new rounds until you are satisfied with the results.
+Analysis is executed using the Neat_RNA-Seq_1.0.Rmd script. It is recommended to run the analysis chunk by chunk, while ignoring irrelevant chunks. This also allows you to evaluate the QA visualizations and the analysis results on the go, modify the script or the parameters accordingly, and rerun new rounds until you are satisfied with the results.
 
 
