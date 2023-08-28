@@ -88,7 +88,6 @@ For each project, create a directory containing:
 1. Location of the count files (e.g. "Count_file_location.txt")
 ```
 Sample	File
-A_01_L1	RSEM_results/01.L1.genes.results
 A_02_L2	RSEM_results/02.L2.genes.results
 A_03_L3	RSEM_results/03.L3.genes.results
 A_04_L4	RSEM_results/04.L4.genes.results
@@ -113,34 +112,34 @@ A_21_R8	RSEM_results/21.R8.genes.results
 2. Experiment design (e.g. "Experiment_design.txt")
 ```
 SampleID	Treatment	Batch
-A_02_L2	Treat_L	A
-A_03_L3	Treat_L	A
-A_04_L4	Treat_L	B
-A_05_L5	Treat_L	B
-A_06_L7	Treat_L	B
-A_07_L8	Treat_L	B
-A_08_H1	Treat_H	A
-A_09_H2	Treat_H	A
-A_10_H3	Treat_H	A
-A_11_H4	Treat_H	B
-A_12_H5	Treat_H	B
-A_13_H7	Treat_H	B
-A_14_R1	Treat_R	A
-A_15_R2	Treat_R	A
-A_16_R3	Treat_R	A
-A_17_R4	Treat_R	B
-A_18_R5	Treat_R	B
-A_19_R6	Treat_R	B
-A_20_R7	Treat_R	B
-A_21_R8	Treat_R	B
+Ad_02_L2	1.L	A
+Ad_03_L3	1.L	A
+Ad_04_L4	1.L	B
+Ad_05_L5	1.L	B
+Ad_06_L7	1.L	B
+Ad_07_L8	1.L	B
+Ad_08_H1	2.H	A
+Ad_09_H2	2.H	A
+Ad_10_H3	2.H	A
+Ad_11_H4	2.H	B
+Ad_12_H5	2.H	B
+Ad_13_H7	2.H	B
+Ad_14_R1	3.R	A
+Ad_15_R2	3.R	A
+Ad_16_R3	3.R	A
+Ad_17_R4	3.R	B
+Ad_18_R5	3.R	B
+Ad_19_R6	3.R	B
+Ad_20_R7	3.R	B
+Ad_21_R8	3.R	B
 ```
 The first column should be called "SampleID" and the data should match the sample names in the count file locations file. The other columns (one ore more) may contain any sample meta-data you like, such as biological groups, batches, patient IDs etc.
 3. Contrasts (e.g. "Contrasts.txt")
 ```
 Contrast_name	Factor	Numerator	Denominator
-H.vs.L	Treatment	Treat_H	Treat_L
-R.vs.L	Treatment	Treat_R	Treat_L
-R.vs.H	Treatment	Treat_R	Treat_H
+H.vs.L	Diet	2.H	1.L
+R.vs.L	Diet	3.R	1.L
+R.vs.H	Diet	3.R	2.H
 ```
 Contrast_name may be any name you choose for the contrast. Factor should match the relevant column name from the experiment design file. Numerator and Denominator should match values (e.g. biological groups) in that factor column.
 
