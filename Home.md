@@ -5,9 +5,9 @@
 It is assumed RNA-Seq raw counts per gene per sample are already available, e.g. from RSEM.
 
 The user has to provide three files related to the samples:
-1. Location of count file per sample
-2. Experiment design (sample meta-data / sample groupings)
-3. Contrasts (which comparisons to carry out among sample groups)
+1. Location of counts file per sample
+2. Experiment design (sample meta-data), specifying the different ways samples can be grouped according to biological and batch effects.
+3. Contrasts, specifying which comparisons to carry out among sample groups.
 
 Gene and functional annotation should be prepared once per organism, or, in the case of an organism without a known genome, once per _de-novo_ transcriptome assembly.
 
