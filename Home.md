@@ -145,9 +145,9 @@ Contrast_name may be any name you choose for the contrast. Factor should match t
 
 ## Specify analysis-specific parameters
 
-Edit the script "Global_parameters.Rmd" to include the specific parameters and input files for the current round of analysis.
+Edit the script "Global_parameters.Rmd" to specify the specific parameters and input files for the current round of analysis.
 
-For each round of analysis, you may create a new "Global_parameters.Rmd" file. Give it a new file name, and make sure that the Neat_RNA-Seq_1.0.Rmd script uses the new name in the command `source ("Global_parameters.Rmd")`.
+For each round of analysis, you may create a new "Global_parameters.Rmd" file. Give it a new file name, and make sure that the Neat_RNA-Seq_1.0.Rmd script uses the new name in the `source ("Global_parameters_filename.Rmd")` command.
 
 It is recommended that the `project_name` parameter is the same in all analysis rounds in the current project and the `analysis_round` parameter specifies a unique name for the current analysis. The other parameters are explained within the script.
 
