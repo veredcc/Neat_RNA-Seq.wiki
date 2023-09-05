@@ -82,7 +82,7 @@ GO:0006753	nucleoside phosphate metabolic process
 For each project, create a directory containing:
 * A subdirectory (e.g. "RSEM_counts") with counts data files (e.g. "sample_name.genes.results" files)
 * A subdirectory (e.g. "Func_annot_data") with the functional annotation data 
-* The R scripts Neat_RNA-Seq_1.0.Rmd, Functions_for_Neat_RNA-Seq_1.0.Rmd and Global_parameters.Rmd
+* The R scripts Neat_RNA-Seq_1.0.Rmd, Functions_for_Neat_RNA-Seq_1.0.Rmd and Global_parameters.R
 * The gene annotation file (e.g. from BioMart or Trinotate)
 * Files describing the experiment and the required analysis as in the examples below:
 1. Location of the count files (e.g. "Count_file_location.txt")
@@ -145,13 +145,13 @@ Contrast_name may be any name you choose for the contrast. Factor should match t
 
 ## Specify analysis-specific parameters
 
-Edit the script "Global_parameters.Rmd" to specify the specific parameters and input files for the current round of analysis.
+Edit the script "Global_parameters.R" to specify the specific parameters and input files for the current round of analysis. It is recommended to use the "outline" feature in R studio to navigate through the script sections.
 
-For each round of analysis, you may create a new "Global_parameters.Rmd" file. Give it a new file name, and make sure that the Neat_RNA-Seq_1.0.Rmd script uses the new name in the `source ("Global_parameters_filename.Rmd")` command.
+For each round of analysis, you may create a new "Global_parameters.R" file. Give it a new file name, and make sure that the Neat_RNA-Seq_1.0.Rmd script uses the new name in the `source ("Global_parameters_filename.R")` command.
 
 It is recommended that the `project_name` parameter is the same in all analysis rounds in the current project and the `analysis_round` parameter specifies a unique name for the current analysis. The other parameters are explained within the script.
 
-Different analysis rounds may use different Experiment design or Contrasts files, therefore you may rename these files in each round, and specify the name in the "Input files and directories" section of the "Global_parameters.Rmd" script.
+Different analysis rounds may use different Experiment design or Contrasts files, therefore you may rename these files in each round, and specify the name in the "Input files and directories" section of the "Global_parameters.R" script.
 
 The results of each analysis round will be written to a subdirectory whose name is composed of the "project_name" and "analysis_round" parameters.
 
