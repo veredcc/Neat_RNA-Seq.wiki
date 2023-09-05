@@ -80,7 +80,7 @@ GO:0006753	nucleoside phosphate metabolic process
 ### Create a directory for the project
 
 For each project, create a directory containing:
-* A subdirectory (e.g. "RSEM_results") with counts data files (e.g. "sample_name.genes.results" files)
+* A subdirectory (e.g. "RSEM_counts") with counts data files (e.g. "sample_name.genes.results" files)
 * A subdirectory (e.g. "Func_annot_data") with the functional annotation data 
 * The R scripts Neat_RNA-Seq_1.0.Rmd, Functions_for_Neat_RNA-Seq_1.0.Rmd and Global_parameters.Rmd
 * The gene annotation file (e.g. from BioMart or Trinotate)
@@ -88,26 +88,26 @@ For each project, create a directory containing:
 1. Location of the count files (e.g. "Count_file_location.txt")
 ```
 Sample	File
-A_02_L2	RSEM_results/02.L2.genes.results
-A_03_L3	RSEM_results/03.L3.genes.results
-A_04_L4	RSEM_results/04.L4.genes.results
-A_05_L5	RSEM_results/05.L5.genes.results
-A_06_L7	RSEM_results/06.L7.genes.results
-A_07_L8	RSEM_results/07.L8.genes.results
-A_08_H1	RSEM_results/08.H1.genes.results
-A_09_H2	RSEM_results/09.H2.genes.results
-A_10_H3	RSEM_results/10.H3.genes.results
-A_11_H4	RSEM_results/11.H4.genes.results
-A_12_H5	RSEM_results/12.H5.genes.results
-A_13_H7	RSEM_results/13.H7.genes.results
-A_14_R1	RSEM_results/14.R1.genes.results
-A_15_R2	RSEM_results/15.R2.genes.results
-A_16_R3	RSEM_results/16.R3.genes.results
-A_17_R4	RSEM_results/17.R4.genes.results
-A_18_R5	RSEM_results/18.R5.genes.results
-A_19_R6	RSEM_results/19.R6.genes.results
-A_20_R7	RSEM_results/20.R7.genes.results
-A_21_R8	RSEM_results/21.R8.genes.results
+A_02_L2	RSEM_counts/02.L2.genes.results
+A_03_L3	RSEM_counts/03.L3.genes.results
+A_04_L4	RSEM_counts/04.L4.genes.results
+A_05_L5	RSEM_counts/05.L5.genes.results
+A_06_L7	RSEM_counts/06.L7.genes.results
+A_07_L8	RSEM_counts/07.L8.genes.results
+A_08_H1	RSEM_counts/08.H1.genes.results
+A_09_H2	RSEM_counts/09.H2.genes.results
+A_10_H3	RSEM_counts/10.H3.genes.results
+A_11_H4	RSEM_counts/11.H4.genes.results
+A_12_H5	RSEM_counts/12.H5.genes.results
+A_13_H7	RSEM_counts/13.H7.genes.results
+A_14_R1	RSEM_counts/14.R1.genes.results
+A_15_R2	RSEM_counts/15.R2.genes.results
+A_16_R3	RSEM_counts/16.R3.genes.results
+A_17_R4	RSEM_counts/17.R4.genes.results
+A_18_R5	RSEM_counts/18.R5.genes.results
+A_19_R6	RSEM_counts/19.R6.genes.results
+A_20_R7	RSEM_counts/20.R7.genes.results
+A_21_R8	RSEM_counts/21.R8.genes.results
 ```
 2. Experiment design (e.g. "Experiment_design.txt")
 ```
