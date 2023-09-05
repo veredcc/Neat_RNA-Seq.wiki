@@ -159,4 +159,6 @@ The results of each analysis round will be written to a subdirectory whose name 
 
 Analysis is executed using the Neat_RNA-Seq_1.0.Rmd script. It is recommended to run the analysis chunk by chunk, while ignoring irrelevant chunks. This also allows you to evaluate the QA visualizations and the analysis results on the go, modify the script or the parameters accordingly, and rerun new rounds until you are satisfied with the results.
 
+Use the "outline" feature in R studio to easily navigate through the script sections.
+
 
