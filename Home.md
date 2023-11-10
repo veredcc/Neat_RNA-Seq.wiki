@@ -2,7 +2,7 @@
 
 ## General
 
-It is assumed RNA-Seq raw counts per gene per sample are already available, e.g. from RSEM.
+It is assumed that RNA-Seq raw counts per gene per sample are already available, e.g. from RSEM.
 
 The user has to provide three files related to the samples:
 1. Location of counts file per sample
