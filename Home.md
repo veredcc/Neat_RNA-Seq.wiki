@@ -134,6 +134,7 @@ Ad_20_R7	3.R	B
 Ad_21_R8	3.R	B
 ```
 The first column should be called "SampleID" and the data should match the sample names in the count file locations file. The other columns (one ore more) may contain any sample meta-data you like, such as biological groups, batches, patient IDs etc.
+
 3. Contrasts (e.g. "Contrasts.txt")
 ```
 Contrast_name	Factor	Numerator	Denominator
