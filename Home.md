@@ -82,7 +82,7 @@ GO:0006753	nucleoside phosphate metabolic process
 For each project, create a directory containing:
 * A subdirectory (e.g. "RSEM_counts") with counts data files (e.g. "sample_name.genes.results" files)
 * A subdirectory (e.g. "Func_annot_data") with the functional annotation data 
-* The R scripts Neat_RNA-Seq_1.0.Rmd, Functions_for_Neat_RNA-Seq_1.0.Rmd and Global_parameters.R
+* The R scripts Neat_RNA-Seq_1.0.Rmd, Functions_for_Neat_RNA-Seq_1.0.Rmd, Functions_for_clustering_and_enrichment_1.0 and Global_parameters.R
 * The gene annotation file (e.g. from BioMart or Trinotate)
 * Files describing the experiment and the required analysis as in the examples below:
 1. Location of the count files (e.g. "Count_file_location.txt")
