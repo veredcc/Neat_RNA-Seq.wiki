@@ -29,6 +29,8 @@ For organisms without a known genome you may use the trinotate result file (e.g.
 
 ### Functional annotation
 
+Note: updated scripts for preparing annotation files are available at [Neat_Annotation](https://github.com/veredcc/Neat_Annotation)
+
 Functional annotation is used for gene ontology (GO) and KEGG enrichment analyses.
 
 Prepare the gene annotation once per organism (but update it from time to time) or once per transcriptome assembly.
