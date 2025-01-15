@@ -9,9 +9,9 @@ The user has to provide three files related to the samples:
 2. Experiment design (sample meta-data), specifying the different ways samples can be grouped according to biological and batch effects.
 3. Contrasts, specifying which comparisons to carry out among sample groups.
 
-Gene and functional annotation should be prepared once per organism, or, in the case of an organism without a known genome, once per _de-novo_ transcriptome assembly.
-
 Each RNA-Seq project will have its own directory, and the user may run several rounds of analyses on the same project. The results of each round will be stored in a dedicated subdirectory.
+
+Annotation files should be prepared once per organism, or, in the case of an organism without a known genome, once per _de-novo_ transcriptome assembly. 
 
 ## Preparations
 
@@ -19,19 +19,17 @@ Each RNA-Seq project will have its own directory, and the user may run several r
 
 Instructions and scripts for preparing annotation files are available at [Neat_Annotation](https://github.com/veredcc/Neat_Annotation)
 
-The annotation files are typically prepared once per organism or transcriptome assembly and should be updated periodically to ensure they remain up to date.
-
 In short, The prepared files are of two types, according to their purpose:
-1. Descriptive Annotation Files: These files contain detailed annotations for each gene or protein ID. The annotations are displayed in result tables (e.g., Excel files) and visualizations.
+1. A descriptive Annotation File: This file contains detailed annotations for each gene ID. The annotations are displayed in result tables (e.g., Excel files) and visualizations.
 2. Files for Enrichment Analyses: These files are formatted specifically for enrichment analyses, such as over-representation analysis and Gene Set Enrichment Analysis (GSEA) against gene ontology (GO), KEGG or other functional themes.
 
 ### Create a directory for the project
 
 For each project, create a directory containing:
-* A subdirectory (e.g. "RSEM_counts") with counts data files (e.g. "sample_name.genes.results" files)
-* A subdirectory (e.g. "Func_annot_data") with the functional annotation data 
 * The R scripts Neat_RNA-Seq_1.0.Rmd, Functions_for_Neat_RNA-Seq_1.0.Rmd, Functions_for_clustering_and_enrichment_1.0 and Global_parameters.R
-* The gene annotation file (e.g. from BioMart or Trinotate)
+* A subdirectory (e.g. "RSEM_counts") with counts data files (e.g. "sample_name.genes.results" files)
+* The descriptive Annotation File
+* A subdirectory (e.g. "Func_annot_data") with the annotation files for Enrichment Analyses 
 * Files describing the experiment and the required analysis as in the examples below:
 1. Location of the count files (e.g. "Count_file_location.txt")
 ```
