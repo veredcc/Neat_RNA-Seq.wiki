@@ -17,68 +17,14 @@ Each RNA-Seq project will have its own directory, and the user may run several r
 
 ### Gene annotation
 
-Gene annotation will appear in the final Excel files of the project results.
+Instructions and scripts for preparing annotation files are available at [Neat_Annotation](https://github.com/veredcc/Neat_Annotation)
 
-Prepare the gene annotation once per organism (but update it from time to time) or once per transcriptome assembly.
+The annotation files are typically prepared once per organism or transcriptome assembly and should be updated periodically to ensure they remain up to date.
 
-For organisms with a known genome that are available in Ensembl, you may download gene annotation from the BioMart web server, accessible from [Ensembl](https://www.ensembl.org/) and [Ensembl Genomes](https://ensemblgenomes.org/) web sites. For example, retrieve the features: Gene stable ID, Gene name, Gene type, Gene description.
+In short, The prepared files are of two types, according to their purpose:
+1. Descriptive Annotation Files: These files contain detailed annotations for each gene or protein ID. The annotations are displayed in result tables (e.g., Excel files) and visualizations.
+2. Files for Enrichment Analyses: These files are formatted specifically for enrichment analyses, such as over-representation analysis and Gene Set Enrichment Analysis (GSEA) against gene ontology (GO), KEGG or other functional themes.
 
-Alternatively, you may use data retrieved from the AnnotationHub server using the Retrieve_annotation_1.0.Rmd script (result file "Annotation.tab").
-
-For organisms without a known genome you may use the trinotate result file (e.g. "project_name.trino_anno_rep.xls" produced through NeatSeq-Flow non-model pipeline).
-
-### Functional annotation
-
-Note: updated scripts for preparing annotation files are available at [Neat_Annotation](https://github.com/veredcc/Neat_Annotation)
-
-Functional annotation is used for gene ontology (GO) and KEGG enrichment analyses.
-
-Prepare the gene annotation once per organism (but update it from time to time) or once per transcriptome assembly.
-You may prepare the annotation in a separate directory, and then copy the results to a subdirectory in the project directory. 
-
-For organisms with a known genome that are available in Ensembl, you may use the two scripts:
-* Retrieve_annotation_1.0.Rmd
-* Retrieve_KEGG_annotation.pl
-
-For organisms without a known genome, you may use the script Retrieve_KEGG_annot_nonmodel_org.pl (a script for GO annotation is currently in preparation).
-
-Note: the Retrieve_annotation_1.0.R script retrieves the data directly from the AnnotationHub database.
-The perl scripts use data that was downloaded or prepared manually. Instructions are available inside the scripts. Except for the KAAS results, all data may also be retrieved using R from AnnotationHub, KEGG Rest, BioMart etc.
-
-Prepare the data any way you wish. The important thing is that the .tab files, which are required for GO and KEGG enrichment analyses, will have the following format:
-
-KEGG_pathway2gene.tab
-```
-v1	index
-map00010	Cq_eye|TRINITY_DN101478_c0_g1
-map00010	Cq_eye|TRINITY_DN10259_c5_g1
-map00010	Cq_eye|TRINITY_DN10322_c0_g1
-map00010	Cq_eye|TRINITY_DN103626_c0_g1
-```
-KEGG_pathway2name.tab
-```
-pathway	info
-map01100	Metabolic pathways
-map01110	Biosynthesis of secondary metabolites
-map01120	Microbial metabolism in diverse environments
-map01200	Carbon metabolism
-```
-GO2gene_BP.tab, GO2gene_MF.tab, GO2gene_CC.ta.
-```
-GO	Gene
-GO:0006139	ENSMUSG00000118991
-GO:0006139	ENSMUSG00000028518
-GO:0006139	ENSMUSG00000087598
-GO:0006139	ENSMUSG00000022708
-```
-GO2name_BP.tab, GO2name_MF.tab, GO2name_CC.tab
-```
-GO	Term
-GO:0006139	nucleobase-containing compound metabolic process
-GO:0006163	purine nucleotide metabolic process
-GO:0006725	cellular aromatic compound metabolic process
-GO:0006753	nucleoside phosphate metabolic process
-```
 ### Create a directory for the project
 
 For each project, create a directory containing:
